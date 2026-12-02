@@ -80,10 +80,25 @@
   .fcard p{ color:var(--text-soft); margin-top:8px; font-size:.95rem; }
   .more2{ margin-top:auto; padding-top:14px; font-weight:700; color:var(--navy); }
   @media (max-width:860px){ .steps,.minis,.fgrid{ grid-template-columns:1fr; } }
+  .row.rev{ grid-template-columns:.9fr 1.1fr; }
+  .cgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .ccard{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:26px; display:flex; flex-direction:column; border-top:4px solid var(--orange); transition:transform .15s, box-shadow .15s; }
+  .ccard:hover{ transform:translateY(-3px); box-shadow:0 14px 30px rgba(0,38,58,.12); }
+  .ccard small{ font-size:.72rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#7C909A; }
+  .ccard h3{ font-size:1.2rem; color:var(--navy); margin:8px 0 10px; line-height:1.25; }
+  .ccard p{ color:var(--text-soft); font-size:.97rem; }
+  .ccase{ display:grid; gap:22px; max-width:820px; }
+  .ccase div{ border-left:4px solid var(--orange); padding-left:20px; }
+  .ccase dt{ font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-soft); }
+  .ccase dd{ margin-top:4px; font-size:1.05rem; }
+  .uses{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  .uses a{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 20px; font-weight:700; color:var(--navy); }
+  .uses a:hover{ box-shadow:0 10px 24px rgba(0,38,58,.1); }
+  @media (max-width:860px){ .row.rev{ grid-template-columns:1fr; } .cgrid{ grid-template-columns:1fr; } }
 
 </style>
 <link rel="icon" type="image/png" href="favicon.png?v=5"><link rel="shortcut icon" href="favicon.ico?v=3">
-<link rel="stylesheet" href="site-nav.css?v=2">
+<link rel="stylesheet" href="site-nav.css?v=3">
 </head>
 <body>
 <header class="nav sq-nav">
@@ -92,9 +107,12 @@
     <nav class="sq-tabs" id="sqTabs" aria-label="Navigation principale">
       <div class="sq-dd">
         <a href="fonctionnalites.html" class="sq-dd-toggle" data-feat="1">Fonctionnalités <span class="chev" aria-hidden="true">&#9662;</span></a>
-        <div class="sq-dd-menu"><a href="f-documents.html">Documents vers entraînement</a><a href="f-roleplay.html">Roleplay à la voix</a><a href="f-coach.html">Coach IA</a><a href="f-rendez-vous.html">Préparer et débriefer</a><a href="f-competences.html">Compétences et progression</a><a href="f-dashboard.html">Dashboard manager</a></div>
+        <div class="sq-dd-menu"><a href="f-documents.html">Documents vers entraînement</a><a href="f-coach.html">Coach IA et roleplay</a><a href="f-rendez-vous.html">Préparer et débriefer</a><a href="f-competences.html">Compétences et progression</a><a href="f-dashboard.html">Dashboard manager</a></div>
       </div>
-      <a href="cas-usage.html">Cas d'usage</a>
+      <div class="sq-dd">
+        <a href="cas-usage.html" class="sq-dd-toggle" data-cases="1">Cas d'usage <span class="chev" aria-hidden="true">&#9662;</span></a>
+        <div class="sq-dd-menu"><a href="cu-onboarding.html">Former un nouveau commercial</a><a href="cu-lancement.html">Lancer une offre ou un produit</a><a href="cu-evenement.html">Préparer un salon ou un événement</a><a href="cu-objections.html">Entraîner les objections</a><a href="cu-rdv.html">Préparer et débriefer un rendez-vous</a><a href="cu-relance.html">Relancer ceux qui décrochent</a></div>
+      </div>
       <a href="pricing.html">Tarifs</a>
       <a href="conformite.html">Conformité</a>
       <a href="faq.html">FAQ</a>
@@ -107,11 +125,11 @@
 <section class="block"><div class="wrap"><div class="row"><div class="copy"><span class="tag">Pour le manager</span><h2>Du document à l'app, sans copier-coller</h2><p>Le manager dépose un PDF ou un document Word. Les questions apparaissent d'abord en attente sur le dashboard. Une fois validées, elles arrivent dans l'app de l'équipe.</p><ul><li>Import de PDF et de documents Word</li><li>Choix de la famille et du nombre de questions</li><li>Relecture et validation avant publication</li><li>Contenu SalesQuest en complément, à activer ou non</li></ul></div>
 <div class="shot wide"><img src="screenshot-bibliotheque.png" alt="Bibliothèque du manager : génération d'entraînements à partir de documents"></div></div></div></section>
 <section class="block soft"><div class="wrap"><h2 class="c">Comment ça marche</h2><ol class="steps"><li><b>1</b><div><strong>Vous importez</strong><span>Un argumentaire, une offre, une fiche d'objections.</span></div></li><li><b>2</b><div><strong>L'IA propose</strong><span>Des QCM et des roleplays tirés de votre document.</span></div></li><li><b>3</b><div><strong>Vous validez</strong><span>Rien n'est publié sans votre accord, puis l'équipe s'entraîne.</span></div></li></ol></div></section>
-<section class="block"><div class="wrap"><h2 class="c">Où ça sert</h2><div class="minis"><a class="mini" href="cas-usage.html#lancement"><small>Cas d'usage</small>Lancer une nouvelle offre &rarr;</a><a class="mini" href="cas-usage.html#onboarding"><small>Cas d'usage</small>Former un nouveau commercial vite &rarr;</a></div><div class="others"><span>Autres fonctionnalités</span><a href="f-roleplay.html">Roleplay à la voix</a><a href="f-coach.html">Coach IA</a><a href="f-rendez-vous.html">Préparer et débriefer</a><a href="f-competences.html">Compétences et progression</a><a href="f-dashboard.html">Dashboard manager</a></div></div></section>
+<section class="block"><div class="wrap"><h2 class="c">Où ça sert</h2><div class="minis"><a class="mini" href="cu-lancement.html"><small>Cas d'usage</small>Lancer une offre ou un produit &rarr;</a><a class="mini" href="cu-onboarding.html"><small>Cas d'usage</small>Former un nouveau commercial &rarr;</a></div><div class="others"><span>Autres fonctionnalités</span><a href="f-coach.html">Coach IA et roleplay</a><a href="f-rendez-vous.html">Préparer et débriefer</a><a href="f-competences.html">Compétences et progression</a><a href="f-dashboard.html">Dashboard manager</a></div></div></section>
 
 <section class="cta"><div class="wrap"><h2>Voyez ce que ça donne avec votre équipe</h2><p>14 jours d'essai, accès complet, sans carte bancaire.</p><a class="nav-cta" href="preinscription.html">Être prévenu de l'ouverture</a></div></section>
 <footer><div class="wrap"><div class="logo" style="font-size:1rem;">Sales<span>Quest</span></div>
 <div class="links"><a href="mentions-legales.html">Mentions légales</a><a href="privacy.html">Confidentialité</a><a href="conformite.html">Sécurité et conformité</a><a href="cgv.html">CGV</a><a href="cgu.html">CGU</a><a href="suppression-compte.html">Suppression de compte</a><a href="mailto:contact@salesquest.fr">contact@salesquest.fr</a></div></div></footer>
-<script src="site-nav.js?v=2" defer></script>
+<script src="site-nav.js?v=3" defer></script>
 </body>
 </html>

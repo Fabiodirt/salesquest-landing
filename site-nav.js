@@ -7,6 +7,7 @@
     if(h===page) a.setAttribute('aria-current','page');
   });
   if(page==='fonctionnalites.html'||page.indexOf('f-')===0){ var t=tabs.querySelector('[data-feat]'); if(t) t.setAttribute('aria-current','page'); }
+  if(page.indexOf('cu-')===0){ var c=tabs.querySelector('[data-cases]'); if(c) c.setAttribute('aria-current','page'); }
   if(b) b.addEventListener('click',function(){
     var o=tabs.classList.toggle('open'); b.setAttribute('aria-expanded',o?'true':'false');
   });
