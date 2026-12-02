@@ -6,8 +6,9 @@
     var h=a.getAttribute('href');
     if(h===page) a.setAttribute('aria-current','page');
   });
+  if(page==='fonctionnalites.html'||page.indexOf('f-')===0){ var t=tabs.querySelector('[data-feat]'); if(t) t.setAttribute('aria-current','page'); }
   if(b) b.addEventListener('click',function(){
     var o=tabs.classList.toggle('open'); b.setAttribute('aria-expanded',o?'true':'false');
   });
-  tabs.addEventListener('click',function(e){ if(e.target.tagName==='A') tabs.classList.remove('open'); });
+  tabs.addEventListener('click',function(e){ if(e.target.closest('a')) tabs.classList.remove('open'); });
 })();

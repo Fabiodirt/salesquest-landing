@@ -70,18 +70,21 @@
   @media (max-width:860px){.case{grid-template-columns:1fr;gap:18px;padding:24px}}
 </style>
 <link rel="icon" type="image/png" href="favicon.png?v=5"><link rel="shortcut icon" href="favicon.ico?v=3">
-<link rel="stylesheet" href="site-nav.css?v=1">
+<link rel="stylesheet" href="site-nav.css?v=2">
 </head>
 <body>
 <header class="nav sq-nav">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="SalesQuest, accueil"><img src="logo-sq.png?v=6" alt="" width="40" height="44">Sales<span>Quest</span></a>
     <nav class="sq-tabs" id="sqTabs" aria-label="Navigation principale">
-      <a href="produit.html">Produit</a>
+      <div class="sq-dd">
+        <a href="fonctionnalites.html" class="sq-dd-toggle" data-feat="1">Fonctionnalités <span class="chev" aria-hidden="true">&#9662;</span></a>
+        <div class="sq-dd-menu"><a href="f-documents.html">Documents vers entraînement</a><a href="f-roleplay.html">Roleplay à la voix</a><a href="f-coach.html">Coach IA</a><a href="f-rendez-vous.html">Préparer et débriefer</a><a href="f-competences.html">Compétences et progression</a><a href="f-dashboard.html">Dashboard manager</a></div>
+      </div>
       <a href="cas-usage.html">Cas d'usage</a>
       <a href="pricing.html">Tarifs</a>
       <a href="conformite.html">Conformité</a>
-      <a href="index.html#faq">FAQ</a>
+      <a href="faq.html">FAQ</a>
     </nav>
     <a class="nav-cta" href="preinscription.html">Être prévenu</a>
     <button class="sq-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sqTabs">&#9776;</button>
@@ -118,6 +121,6 @@
     </div>
   </div>
 </footer>
-<script src="site-nav.js?v=1" defer></script>
+<script src="site-nav.js?v=2" defer></script>
 </body>
 </html>

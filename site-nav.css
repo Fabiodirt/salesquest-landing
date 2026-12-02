@@ -16,3 +16,15 @@
   .sq-tabs a{ padding:14px 12px; font-size:1rem; border-bottom:1px solid rgba(255,255,255,.08); border-radius:0; }
   .sq-tabs a[aria-current="page"]{ border-bottom-color:var(--orange); }
 }
+/* dropdown */
+.sq-dd{ position:relative; }
+.sq-dd-toggle .chev{ font-size:.75em; margin-left:2px; opacity:.8; }
+.sq-dd-menu{ display:none; position:absolute; top:100%; left:0; min-width:300px; padding:8px; background:var(--navy); border:1px solid rgba(255,255,255,.14); border-radius:10px; box-shadow:0 16px 36px rgba(0,26,40,.35); z-index:120; }
+.sq-dd:hover .sq-dd-menu, .sq-dd:focus-within .sq-dd-menu{ display:block; }
+.sq-dd-menu a{ display:block; padding:10px 14px; border-radius:6px; border-bottom:0 !important; }
+.sq-dd-menu a[aria-current="page"]{ background:rgba(255,255,255,.1); color:#fff; }
+@media (max-width: 900px){
+  .sq-dd-menu{ display:block; position:static; min-width:0; padding:0 0 0 14px; background:transparent; border:0; box-shadow:none; }
+  .sq-dd-menu a{ padding:11px 12px; font-size:.95rem; border-bottom:1px solid rgba(255,255,255,.06) !important; border-radius:0; }
+  .sq-dd-toggle .chev{ display:none; }
+}
