@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://salesquest.fr/f-competences.html">
 <meta property="og:title" content="Compétences et progression - SalesQuest">
 <meta property="og:description" content="Chaque entraînement alimente une carte de compétences : le commercial voit ses points forts et ce qui reste à travailler.">
-<meta property="og:image" content="https://salesquest.fr/screenshot-accueil.png">
+<meta property="og:image" content="https://salesquest.fr/app/accueil.png">
 <meta property="og:locale" content="fr_FR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,6 +50,12 @@
   .shot{ display:flex; justify-content:center; }
   .shot img{ max-height:560px; width:auto; border-radius:18px; box-shadow:0 18px 50px rgba(0,38,58,.18); border:1px solid var(--line); }
   .shot.wide img{ max-height:none; width:100%; border-radius:12px; }
+
+  .shot img.ph{ max-height:560px; width:auto; border:0; border-radius:0; box-shadow:none; background:none; filter:drop-shadow(0 18px 26px rgba(0,38,58,.22)); }
+  .shot.duo{ gap:18px; align-items:flex-start; }
+  .shot.duo img.ph{ max-height:520px; max-width:48%; height:auto; }
+  .shot.duo img.ph + img.ph{ margin-top:36px; }
+  @media (max-width:860px){ .shot img.ph{ max-height:460px; } .shot.duo img.ph{ max-height:400px; } }
   .cta{ background:var(--navy); color:#fff; text-align:center; padding:64px 0; }
   .cta h2{ max-width:640px; margin:0 auto; }
   .cta p{ color:#C7D8DF; margin:14px auto 26px; max-width:520px; }
@@ -97,9 +103,11 @@
   @media (max-width:860px){ .row.rev{ grid-template-columns:1fr; } .cgrid{ grid-template-columns:1fr; } }
   .row .ccase{ align-self:start; }
 
+  .fcard img[src^="app/"]{ object-fit:contain; object-position:center; padding:10px 0 0; height:240px; }
+
 </style>
 <link rel="icon" type="image/png" href="favicon.png?v=5"><link rel="shortcut icon" href="favicon.ico?v=3">
-<link rel="stylesheet" href="site-nav.css?v=3">
+<link rel="stylesheet" href="site-nav.css?v=4">
 </head>
 <body>
 <header class="nav sq-nav">
@@ -123,14 +131,14 @@
   </div>
 </header>
 <section class="head"><div class="wrap"><a class="crumb" href="fonctionnalites.html">&larr; Fonctionnalités</a><h1>Savoir où chacun en est</h1><p>Chaque entraînement alimente une carte de compétences : le commercial voit ses points forts et ce qui reste à travailler.</p></div></section>
-<section class="block"><div class="wrap"><div class="row"><div class="copy"><span class="tag">Pour les commerciaux</span><h2>Une progression qu'on voit</h2><p>Questions flash, mini-jeux et roleplays se cumulent dans une maîtrise par compétence. Une régularité quotidienne, sans longue formation à bloquer.</p><ul><li>Maîtrise par compétence et progression sur 30 jours</li><li>Questions flash du jour et mini-jeux</li><li>Série de jours actifs</li><li>Bilan après chaque séance</li></ul></div>
-<div class="shot"><img src="screenshot-competences.png" alt="Compétences dans SalesQuest"></div></div></div></section>
-<section class="block soft"><div class="wrap"><h2 class="c">Comment ça marche</h2><ol class="steps"><li><b>1</b><div><strong>Il s'entraîne</strong><span>Quelques minutes par jour.</span></div></li><li><b>2</b><div><strong>Il mesure</strong><span>Sa maîtrise évolue compétence par compétence.</span></div></li><li><b>3</b><div><strong>Il cible</strong><span>Il retravaille ce qui reste faible.</span></div></li></ol></div></section>
+<section class="block"><div class="wrap"><div class="row"><div class="copy"><span class="tag">Pour les commerciaux</span><h2>Une progression qu'on voit</h2><p>Questions flash, mini-jeux et roleplays se cumulent dans une maîtrise par compétence. Une régularité quotidienne, sans longue formation à bloquer.</p><ul><li>Maîtrise par compétence et progression sur 30 jours</li><li>Questions flash du jour et mini-jeux</li><li>Série de jours actifs, succès et rang</li><li>Méthodes de vente reconnues (OPA, SPIN, Sandler...)</li></ul></div>
+<div class="shot duo"><img class="ph" src="app/competences.png" alt="Carte des compétences par famille" loading="lazy" width="672" height="1445"><img class="ph" src="app/profil.png" alt="Profil : succès, rang et maîtrise par famille" loading="lazy" width="672" height="1445"></div></div></div></section>
+<section class="block"><div class="wrap"><div class="row rev"><div class="shot duo"><img class="ph" src="app/bilan.png" alt="Bilan : jours actifs et progression" loading="lazy" width="672" height="1445"><img class="ph" src="app/analyse-coach.png" alt="Analyse du coach et plan d'action" loading="lazy" width="672" height="1445"></div><div class="copy"><span class="tag">Le bilan</span><h2>Un bilan qui dit quoi travailler</h2><p>Le coach analyse l'activité et propose un plan d'action sur les compétences à renforcer. Le commercial peut en écouter le résumé.</p><ul><li>Jours actifs sur les 5 dernières semaines</li><li>Gain de maîtrise sur 30 jours</li><li>Analyse du coach, à lire ou à écouter</li><li>Plan d'action avec accès direct aux exercices</li></ul></div></div></div></section><section class="block soft"><div class="wrap"><h2 class="c">Comment ça marche</h2><ol class="steps"><li><b>1</b><div><strong>Il s'entraîne</strong><span>Quelques minutes par jour.</span></div></li><li><b>2</b><div><strong>Il mesure</strong><span>Sa maîtrise évolue compétence par compétence.</span></div></li><li><b>3</b><div><strong>Il cible</strong><span>Il retravaille ce qui reste faible.</span></div></li></ol></div></section>
 <section class="block"><div class="wrap"><h2 class="c">Où ça sert</h2><div class="minis"><a class="mini" href="cu-onboarding.html"><small>Cas d'usage</small>Former un nouveau commercial &rarr;</a><a class="mini" href="cu-relance.html"><small>Cas d'usage</small>Garder l'équipe engagée &rarr;</a></div><div class="others"><span>Autres fonctionnalités</span><a href="f-documents.html">Vos documents en entraînements</a><a href="f-coach.html">Coach IA et roleplay</a><a href="f-rendez-vous.html">Préparer et débriefer</a><a href="f-dashboard.html">Dashboard manager</a></div></div></section>
 
 <section class="cta"><div class="wrap"><h2>Voyez ce que ça donne avec votre équipe</h2><p>14 jours d'essai, accès complet, sans carte bancaire.</p><a class="nav-cta" href="preinscription.html">Être prévenu de l'ouverture</a></div></section>
 <footer><div class="wrap"><div class="logo" style="font-size:1rem;">Sales<span>Quest</span></div>
 <div class="links"><a href="mentions-legales.html">Mentions légales</a><a href="privacy.html">Confidentialité</a><a href="conformite.html">Sécurité et conformité</a><a href="cgv.html">CGV</a><a href="cgu.html">CGU</a><a href="suppression-compte.html">Suppression de compte</a><a href="mailto:contact@salesquest.fr">contact@salesquest.fr</a></div></div></footer>
-<script src="site-nav.js?v=3" defer></script>
+<script src="site-nav.js?v=4" defer></script>
 </body>
 </html>

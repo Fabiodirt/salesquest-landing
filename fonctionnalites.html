@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://salesquest.fr/fonctionnalites.html">
 <meta property="og:title" content="Fonctionnalités - SalesQuest">
 <meta property="og:description" content="Documents, roleplays, coach IA, rendez-vous, compétences et dashboard manager : tout ce que fait SalesQuest.">
-<meta property="og:image" content="https://salesquest.fr/screenshot-accueil.png">
+<meta property="og:image" content="https://salesquest.fr/app/accueil.png">
 <meta property="og:locale" content="fr_FR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,6 +50,12 @@
   .shot{ display:flex; justify-content:center; }
   .shot img{ max-height:560px; width:auto; border-radius:18px; box-shadow:0 18px 50px rgba(0,38,58,.18); border:1px solid var(--line); }
   .shot.wide img{ max-height:none; width:100%; border-radius:12px; }
+
+  .shot img.ph{ max-height:560px; width:auto; border:0; border-radius:0; box-shadow:none; background:none; filter:drop-shadow(0 18px 26px rgba(0,38,58,.22)); }
+  .shot.duo{ gap:18px; align-items:flex-start; }
+  .shot.duo img.ph{ max-height:520px; max-width:48%; height:auto; }
+  .shot.duo img.ph + img.ph{ margin-top:36px; }
+  @media (max-width:860px){ .shot img.ph{ max-height:460px; } .shot.duo img.ph{ max-height:400px; } }
   .cta{ background:var(--navy); color:#fff; text-align:center; padding:64px 0; }
   .cta h2{ max-width:640px; margin:0 auto; }
   .cta p{ color:#C7D8DF; margin:14px auto 26px; max-width:520px; }
@@ -97,9 +103,11 @@
   @media (max-width:860px){ .row.rev{ grid-template-columns:1fr; } .cgrid{ grid-template-columns:1fr; } }
   .row .ccase{ align-self:start; }
 
+  .fcard img[src^="app/"]{ object-fit:contain; object-position:center; padding:10px 0 0; height:240px; }
+
 </style>
 <link rel="icon" type="image/png" href="favicon.png?v=5"><link rel="shortcut icon" href="favicon.ico?v=3">
-<link rel="stylesheet" href="site-nav.css?v=3">
+<link rel="stylesheet" href="site-nav.css?v=4">
 </head>
 <body>
 <header class="nav sq-nav">
@@ -123,10 +131,10 @@
   </div>
 </header>
 <section class="head"><div class="wrap"><h1>Tout pour entraîner vos commerciaux, au quotidien</h1><p>Une application mobile pour l'équipe, un tableau de bord pour le manager. Vos documents sont la matière première.</p></div></section>
-<section class="block"><div class="wrap"><div class="fgrid"><a class="fcard" href="f-documents.html"><img src="screenshot-bibliotheque.png" alt="" loading="lazy"><div><h3>Vos documents en entraînements</h3><p>Importez vos documents, l'IA propose des QCM et des roleplays que vous validez.</p><span class="more2">En savoir plus &rarr;</span></div></a><a class="fcard" href="f-coach.html"><img src="screenshot-coach.png" alt="" loading="lazy"><div><h3>Coach IA et roleplay</h3><p>Un coach disponible à tout moment, avec les méthodes de référence.</p><span class="more2">En savoir plus &rarr;</span></div></a><a class="fcard" href="f-rendez-vous.html"><img src="screenshot-prep-rdv.png" alt="" loading="lazy"><div><h3>Préparer et débriefer</h3><p>Un brief avant le rendez-vous, un débrief juste après.</p><span class="more2">En savoir plus &rarr;</span></div></a><a class="fcard" href="f-competences.html"><img src="screenshot-competences.png" alt="" loading="lazy"><div><h3>Compétences et progression</h3><p>Une carte de compétences, des questions flash et une progression visible.</p><span class="more2">En savoir plus &rarr;</span></div></a><a class="fcard" href="f-dashboard.html"><img src="screenshot-dashboard-full.png" alt="" loading="lazy"><div><h3>Dashboard manager</h3><p>Activité, progression, relances, événements et facturation.</p><span class="more2">En savoir plus &rarr;</span></div></a></div></div></section>
+<section class="block"><div class="wrap"><div class="fgrid"><a class="fcard" href="f-documents.html"><img src="app/competences-objections.png" alt="" loading="lazy"><div><h3>Vos documents en entraînements</h3><p>Importez vos documents, l'IA propose des QCM et des roleplays que vous validez.</p><span class="more2">En savoir plus &rarr;</span></div></a><a class="fcard" href="f-coach.html"><img src="app/coach.png" alt="" loading="lazy"><div><h3>Coach IA et roleplay</h3><p>Un coach disponible à tout moment, avec les méthodes de référence.</p><span class="more2">En savoir plus &rarr;</span></div></a><a class="fcard" href="f-rendez-vous.html"><img src="app/prep-formulaire.png" alt="" loading="lazy"><div><h3>Préparer et débriefer</h3><p>Un brief avant le rendez-vous, un débrief juste après.</p><span class="more2">En savoir plus &rarr;</span></div></a><a class="fcard" href="f-competences.html"><img src="app/competences.png" alt="" loading="lazy"><div><h3>Compétences et progression</h3><p>Une carte de compétences, des questions flash et une progression visible.</p><span class="more2">En savoir plus &rarr;</span></div></a><a class="fcard" href="f-dashboard.html"><img src="screenshot-dashboard-full.png" alt="" loading="lazy"><div><h3>Dashboard manager</h3><p>Activité, progression, relances, événements et facturation.</p><span class="more2">En savoir plus &rarr;</span></div></a></div></div></section>
 <section class="cta"><div class="wrap"><h2>Voyez ce que ça donne avec votre équipe</h2><p>14 jours d'essai, accès complet, sans carte bancaire.</p><a class="nav-cta" href="preinscription.html">Être prévenu de l'ouverture</a></div></section>
 <footer><div class="wrap"><div class="logo" style="font-size:1rem;">Sales<span>Quest</span></div>
 <div class="links"><a href="mentions-legales.html">Mentions légales</a><a href="privacy.html">Confidentialité</a><a href="conformite.html">Sécurité et conformité</a><a href="cgv.html">CGV</a><a href="cgu.html">CGU</a><a href="suppression-compte.html">Suppression de compte</a><a href="mailto:contact@salesquest.fr">contact@salesquest.fr</a></div></div></footer>
-<script src="site-nav.js?v=3" defer></script>
+<script src="site-nav.js?v=4" defer></script>
 </body>
 </html>
