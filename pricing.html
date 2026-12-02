@@ -174,16 +174,22 @@
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "38daef0cb43b4c9bb6628ada4a8409b8"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="favicon.png?v=5"><link rel="shortcut icon" href="favicon.ico?v=3">
+<link rel="stylesheet" href="site-nav.css?v=1">
 </head>
 <body>
 
-<header class="nav">
+<header class="nav sq-nav">
   <div class="wrap">
-    <a class="logo" href="index.html">Sales<span>Quest</span></a>
-    <div class="nav-links">
-      <a class="back" href="index.html">&larr; Accueil</a>
-      <a class="nav-cta" href="preinscription.html">Être prévenu</a>
-    </div>
+    <a class="logo" href="index.html" aria-label="SalesQuest, accueil"><img src="logo-sq.png?v=6" alt="" width="40" height="44">Sales<span>Quest</span></a>
+    <nav class="sq-tabs" id="sqTabs" aria-label="Navigation principale">
+      <a href="produit.html">Produit</a>
+      <a href="cas-usage.html">Cas d'usage</a>
+      <a href="pricing.html">Tarifs</a>
+      <a href="conformite.html">Conformité</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="preinscription.html">Être prévenu</a>
+    <button class="sq-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sqTabs">&#9776;</button>
   </div>
 </header>
 
@@ -296,5 +302,6 @@
 })();
 </script>
 
+<script src="site-nav.js?v=1" defer></script>
 </body>
 </html>

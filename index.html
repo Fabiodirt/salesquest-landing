@@ -809,19 +809,29 @@
   @media (prefers-reduced-motion: reduce){
     .dm-cursor{ display:none; }
   }
+  .whofor-grid a.who{ display:flex; flex-direction:column; color:inherit; transition:transform .15s, box-shadow .15s; }
+  .whofor-grid a.who:hover{ transform:translateY(-3px); box-shadow:0 12px 28px rgba(0,38,58,.12); }
+  .who p{ color:var(--text-soft); margin-top:10px; }
+  .who-more{ align-self:flex-start; margin-top:auto; padding-top:14px; font-weight:700; color:var(--navy); border-bottom:2px solid var(--orange); }
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "38daef0cb43b4c9bb6628ada4a8409b8"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="favicon.png?v=5"><link rel="shortcut icon" href="favicon.ico?v=3">
+<link rel="stylesheet" href="site-nav.css?v=1">
 </head>
 <body>
 
-<header class="nav">
+<header class="nav sq-nav">
   <div class="wrap">
-    <a class="logo" href="./" aria-label="SalesQuest, accueil"><img src="logo-sq.png?v=6" alt="" width="40" height="44">Sales<span>Quest</span></a>
-    <div style="display:flex; align-items:center; gap:28px;">
-      <a href="pricing.html" style="color:#C7D8DF; font-weight:600; font-size:0.95rem;">Tarifs</a>
-      <a class="nav-cta" href="preinscription.html">Être prévenu</a>
-    </div>
+    <a class="logo" href="index.html" aria-label="SalesQuest, accueil"><img src="logo-sq.png?v=6" alt="" width="40" height="44">Sales<span>Quest</span></a>
+    <nav class="sq-tabs" id="sqTabs" aria-label="Navigation principale">
+      <a href="produit.html">Produit</a>
+      <a href="cas-usage.html">Cas d'usage</a>
+      <a href="pricing.html">Tarifs</a>
+      <a href="conformite.html">Conformité</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="preinscription.html">Être prévenu</a>
+    <button class="sq-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sqTabs">&#9776;</button>
   </div>
 </header>
 
@@ -983,13 +993,13 @@
     <div class="demo-head">
       <span class="badge">Côté terrain</span>
       <h2>Un entraînement qui tient dans la poche</h2>
-      <p>Commerciaux et CSM s'entraînent et préparent leurs rendez-vous depuis l'app, en quelques minutes.</p>
+      <p>Vos commerciaux s'entraînent et préparent leurs rendez-vous depuis l'app, en quelques minutes.</p>
     </div>
     <div class="td-grid" id="tdStage">
       <div class="td-copy">
         <div class="td-tabs" role="tablist">
-          <button class="td-tab on" type="button" id="tabCom">Commercial</button>
-          <button class="td-tab" type="button" id="tabCsm">CSM éleveur</button>
+          <button class="td-tab on" type="button" id="tabCom">Entraînement</button>
+          <button class="td-tab" type="button" id="tabCsm">Rendez-vous</button>
         </div>
         <ol class="td-steps" id="tdSteps"></ol>
         <p class="td-who" id="tdWho"></p>
@@ -1011,40 +1021,49 @@
   </div>
 </section>
 
-<section class="whofor" id="pour-qui">
+<section class="whofor" id="cas-usage">
   <div class="wrap">
     <div class="whofor-head">
-      <span class="badge">Pour qui ?</span>
-      <h2>Un outil pour chaque rôle de l'équipe commerciale</h2>
+      <span class="badge">Cas d'usage</span>
+      <h2>SalesQuest s'adapte à vos situations</h2>
     </div>
     <div class="whofor-grid">
-      <div class="who">
-        <small>Directeurs commerciaux</small>
-        <h3>Pilotez l'entraînement sans courir après vos équipes</h3>
-        <ul>
-          <li>Vous voyez qui s'entraîne et qui est à relancer</li>
-          <li>Vous repérez le point faible de l'équipe</li>
-          <li>Vous publiez vos propres contenus, rien ne sort sans votre validation</li>
-        </ul>
-      </div>
-      <div class="who">
-        <small>Commerciaux</small>
-        <h3>Progressez en quelques minutes par jour</h3>
-        <ul>
-          <li>Questions flash tirées de vos documents</li>
-          <li>Roleplays à la voix, avec un verdict du coach</li>
-          <li>Préparation de rendez-vous et débrief dans la foulée</li>
-        </ul>
-      </div>
-      <div class="who">
-        <small>CSM et profils éleveurs</small>
-        <h3>Préparez et débriefez chaque rendez-vous client</h3>
-        <ul>
-          <li>Une préparation avant le rendez-vous</li>
-          <li>Un débrief juste après, lié au compte</li>
-          <li>Profils Chasseur et Éleveur distingués dans l'équipe</li>
-        </ul>
-      </div>
+      <a class="who" href="cas-usage.html#onboarding">
+        <small>Onboarding</small>
+        <h3>Former un nouveau commercial vite</h3>
+        <p>Vos documents deviennent son parcours d'entraînement dès le premier jour.</p>
+        <span class="who-more">En savoir plus &rarr;</span>
+      </a>
+      <a class="who" href="cas-usage.html#lancement">
+        <small>Lancement</small>
+        <h3>Lancer une nouvelle offre</h3>
+        <p>L'équipe s'entraîne sur le document de lancement avant le premier rendez-vous.</p>
+        <span class="who-more">En savoir plus &rarr;</span>
+      </a>
+      <a class="who" href="cas-usage.html#evenement">
+        <small>Événement</small>
+        <h3>Préparer un salon</h3>
+        <p>Un entraînement ciblé sur une date, avec un rappel au bon moment.</p>
+        <span class="who-more">En savoir plus &rarr;</span>
+      </a>
+      <a class="who" href="cas-usage.html#objections">
+        <small>Objections</small>
+        <h3>Entraîner les objections</h3>
+        <p>Roleplays à la voix, verdict du coach, possibilité de rejouer.</p>
+        <span class="who-more">En savoir plus &rarr;</span>
+      </a>
+      <a class="who" href="cas-usage.html#rdv">
+        <small>Rendez-vous</small>
+        <h3>Préparer et débriefer</h3>
+        <p>Un brief avant, un débrief juste après, rattaché au compte.</p>
+        <span class="who-more">En savoir plus &rarr;</span>
+      </a>
+      <a class="who" href="cas-usage.html#relance">
+        <small>Pilotage</small>
+        <h3>Relancer ceux qui décrochent</h3>
+        <p>Le dashboard repère qui s'entraîne moins, vous relancez en un clic.</p>
+        <span class="who-more">En savoir plus &rarr;</span>
+      </a>
     </div>
   </div>
 </section>
@@ -1133,7 +1152,7 @@
   </div>
 </section>
 
-<section class="faq">
+<section class="faq" id="faq">
   <div class="wrap">
     <h2>Questions fréquentes</h2>
     <div class="faq-list">
@@ -1547,5 +1566,6 @@
   new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) loop(cur); else tok++; }); },{threshold:.35}).observe(stage);
 })();
 </script>
+<script src="site-nav.js?v=1" defer></script>
 </body>
 </html>
