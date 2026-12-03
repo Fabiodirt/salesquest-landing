@@ -1,0 +1,30 @@
+/* Barre d'onglets commune (index, produit, cas-usage, pricing, conformite, preinscription) */
+.sq-nav .wrap{ justify-content:flex-start; gap:28px; position:relative; }
+.sq-nav .logo{ flex:0 0 auto; }
+.sq-tabs{ display:flex; align-items:center; gap:4px; margin-left:auto; }
+.sq-tabs a{ color:#C7D8DF; font-weight:600; font-size:.95rem; padding:8px 14px; border-radius:6px; border-bottom:2px solid transparent; transition:color .15s, background .15s; }
+.sq-tabs a:hover{ color:#fff; background:rgba(255,255,255,.08); }
+.sq-tabs a[aria-current="page"]{ color:#fff; border-bottom-color:var(--orange); border-radius:6px 6px 0 0; }
+.sq-nav .nav-cta{ flex:0 0 auto; white-space:nowrap; }
+.sq-burger{ display:none; background:transparent; border:1px solid rgba(255,255,255,.25); color:#fff; font-size:1.2rem; line-height:1; width:44px; height:44px; border-radius:8px; cursor:pointer; }
+@media (max-width: 900px){
+  .sq-nav .wrap{ gap:12px; }
+  .sq-nav .nav-cta{ margin-left:auto; padding:10px 14px; font-size:.85rem; }
+  .sq-burger{ display:inline-flex; align-items:center; justify-content:center; }
+  .sq-tabs{ display:none; position:absolute; left:0; right:0; top:100%; margin:0; padding:10px 20px 16px; flex-direction:column; align-items:stretch; background:var(--navy); border-bottom:1px solid rgba(255,255,255,.12); }
+  .sq-tabs.open{ display:flex; }
+  .sq-tabs a{ padding:14px 12px; font-size:1rem; border-bottom:1px solid rgba(255,255,255,.08); border-radius:0; }
+  .sq-tabs a[aria-current="page"]{ border-bottom-color:var(--orange); }
+}
+/* dropdown */
+.sq-dd{ position:relative; }
+.sq-dd-toggle .chev{ font-size:.75em; margin-left:2px; opacity:.8; }
+.sq-dd-menu{ display:none; position:absolute; top:100%; left:0; min-width:260px; padding:8px; background:var(--navy); border:1px solid rgba(255,255,255,.14); border-radius:10px; box-shadow:0 16px 36px rgba(0,26,40,.35); z-index:120; }
+.sq-dd:hover .sq-dd-menu, .sq-dd:focus-within .sq-dd-menu{ display:block; }
+.sq-dd-menu a{ display:block; padding:10px 14px; border-radius:6px; border-bottom:0 !important; }
+.sq-dd-menu a[aria-current="page"]{ background:rgba(255,255,255,.1); color:#fff; }
+@media (max-width: 900px){
+  .sq-dd-menu{ display:block; position:static; min-width:0; padding:0 0 0 14px; background:transparent; border:0; box-shadow:none; }
+  .sq-dd-menu a{ padding:11px 12px; font-size:.95rem; border-bottom:1px solid rgba(255,255,255,.06) !important; border-radius:0; }
+  .sq-dd-toggle .chev{ display:none; }
+}

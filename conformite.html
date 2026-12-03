@@ -56,12 +56,27 @@
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "38daef0cb43b4c9bb6628ada4a8409b8"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="favicon.png?v=5"><link rel="shortcut icon" href="favicon.ico?v=3">
+<link rel="stylesheet" href="site-nav.css?v=2">
 </head>
 <body>
-<header class="nav">
+<header class="nav sq-nav">
   <div class="wrap">
-    <a class="logo" href="index.html">Sales<span>Quest</span></a>
-    <a class="back" href="index.html">&larr; Retour au site</a>
+    <a class="logo" href="index.html" aria-label="SalesQuest, accueil"><img src="logo-sq.png?v=6" alt="" width="40" height="44">Sales<span>Quest</span></a>
+    <nav class="sq-tabs" id="sqTabs" aria-label="Navigation principale">
+      <div class="sq-dd">
+        <a href="fonctionnalites.html" class="sq-dd-toggle" data-feat="1">Fonctionnalités <span class="chev" aria-hidden="true">&#9662;</span></a>
+        <div class="sq-dd-menu"><a href="f-documents.html">Vos documents en entraînements</a><a href="f-coach.html">Un coach à portée de main</a><a href="f-rendez-vous.html">Avant et après chaque rendez-vous</a><a href="f-competences.html">Savoir où chacun en est</a><a href="f-dashboard.html">Piloter l'équipe</a></div>
+      </div>
+      <div class="sq-dd">
+        <a href="cas-usage.html" class="sq-dd-toggle" data-cases="1">Cas d'usage <span class="chev" aria-hidden="true">&#9662;</span></a>
+        <div class="sq-dd-menu"><a href="cu-onboarding.html">Former un nouveau commercial</a><a href="cu-lancement.html">Lancer une nouvelle offre</a><a href="cu-evenement.html">Préparer un salon</a><a href="cu-objections.html">Répondre aux objections</a><a href="cu-rdv.html">Préparer ses rendez-vous</a><a href="cu-relance.html">Garder l'équipe engagée</a></div>
+      </div>
+      <a href="pricing.html">Tarifs</a>
+      <a href="conformite.html">Conformité</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="preinscription.html">Être prévenu</a>
+    <button class="sq-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sqTabs">&#9776;</button>
   </div>
 </header>
 <main>
@@ -135,5 +150,6 @@
     <a href="mailto:contact@salesquest.fr" style="color:#8FA6B0;">contact@salesquest.fr</a>
   </div>
 </footer>
+<script src="site-nav.js?v=2" defer></script>
 </body>
 </html>
