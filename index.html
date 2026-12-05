@@ -698,15 +698,15 @@
   .dm-acts span.p{ background: var(--navy); color:#fff; }
   .dm-view{ position:relative; overflow:hidden; width:100%; background:#F4F6F8; }
   .dm-sc{ position:relative; transform-origin:0 0; overflow:hidden; background:#F4F6F8; font-family:'Archivo',sans-serif; color:#003A54; }
-  .dm-scroll{ padding:20px 20px 24px; display:flex; flex-direction:column; gap:16px; box-sizing:border-box; transition: transform .9s cubic-bezier(.4,.1,.2,1); }
+  .dm-scroll{ padding:20px 20px 24px; display:flex; flex-direction:column; gap:16px; box-sizing:border-box; transition: transform .52s cubic-bezier(.4,.1,.2,1); }
   .dm-ov{ position:absolute; inset:0; background:rgba(0,26,38,.45); opacity:0; pointer-events:none; transition:opacity .3s; }
   .dm-mod{ position:absolute; left:0; right:0; top:12px; bottom:12px; overflow:hidden; align-items:flex-start; display:flex; justify-content:center; padding:0 20px; opacity:0; transform:translateY(10px); pointer-events:none; transition:all .3s; }
   .dm-sc{ pointer-events:none; user-select:none; -webkit-user-select:none; }
-  #dmModIn{ width:100%; display:flex; justify-content:center; transition: transform .9s cubic-bezier(.4,.1,.2,1); }
+  #dmModIn{ width:100%; display:flex; justify-content:center; transition: transform .52s cubic-bezier(.4,.1,.2,1); }
   .dm-sc.modal .dm-ov{ opacity:1; } .dm-sc.modal .dm-mod{ opacity:1; transform:none; }
   .dm-caretx{ display:inline-block; width:2px; height:1.05em; background:#003A54; margin-left:1px; vertical-align:-2px; animation: dmBlink 1s steps(1) infinite; }
   .dm-sc .press{ transform: scale(.95); }
-  .dm-cursor{ position:absolute; left:0; top:0; width: 22px; height: 22px; pointer-events:none; z-index:6; opacity:0; transition: transform .9s cubic-bezier(.4,.1,.2,1), opacity .3s; filter: drop-shadow(0 3px 4px rgba(0,0,0,.25)); }
+  .dm-cursor{ position:absolute; left:0; top:0; width: 22px; height: 22px; pointer-events:none; z-index:6; opacity:0; transition: transform .52s cubic-bezier(.4,.1,.2,1), opacity .3s; filter: drop-shadow(0 3px 4px rgba(0,0,0,.25)); }
   .dm-cursor.on{ opacity:1; }
   .dm-cursor.click{ animation: dmClick .35s; }
   @keyframes dmClick{ 50%{ scale: .82; } }
@@ -1122,7 +1122,8 @@
   var tok = 0, vis = false, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var el = {};  /* refs reconstruites par build() */
 
-  function sleep(ms, t){ return new Promise(function(res, rej){ setTimeout(function(){ t === tok ? res() : rej('stop'); }, ms); }); }
+  var SPEED = 0.6;  /* cycle plus court : tous les temps d'attente sont multipliés */
+  function sleep(ms, t){ return new Promise(function(res, rej){ setTimeout(function(){ t === tok ? res() : rej('stop'); }, ms * SPEED); }); }
   function setStep(n){ for (var i=0;i<steps.length;i++) steps[i].classList.toggle('on', +steps[i].getAttribute('data-step') === n); }
   function img(which){ iHome.classList.toggle('on', which==='home'); iCoach.classList.toggle('on', which==='coach'); iRp.classList.toggle('on', which==='rp'); dp.classList.toggle('rp-on', which==='rp'); }
   function fit(){ var m = window.innerWidth<=860; W = m ? 600 : 700; HV = m ? 840 : 720; k = view.clientWidth / W; sc.style.width = W+'px'; sc.style.height = HV+'px'; sc.style.transform = 'scale('+k+')'; view.style.height = (HV*k)+'px'; }
@@ -1259,10 +1260,8 @@
   async function act2(t){
     resetDash(false); setMeta(233, 0); setStep(1); cur.classList.remove('on'); img('coach');
     await sleep(1100, t); scrollTo(topOf($('dGen')) - 14); await sleep(1300, t);
-    moveTo(el.drop, .5, .5); await sleep(1000, t); click(); dropFile(); await sleep(900, t);
+    dropFile(); el.title.value = TITLE; await sleep(600, t);
     moveTo(el.pRp, .5, .5); await sleep(1000, t); click(el.pRp); pickRoleplays(); await sleep(800, t);
-    moveTo(el.title, .3, .5); await sleep(1000, t); click();
-    await typeVal(el.title, TITLE, t); await sleep(700, t);
     moveTo(el.gen, .5, .5); await sleep(1000, t); click(el.gen); el.title.blur();
     setStep(2); setGen(true); await sleep(1800, t); setGen(false);
     showQueue('rp'); setMeta(233, 3);
@@ -1272,7 +1271,7 @@
     setStep(4); cur.classList.remove('on');
     await sleep(500, t); halo(hTile); await sleep(1100, t);
     moveTo(hTile, .5, .5); await sleep(1000, t); click();
-    await sleep(350, t); img('rp'); cur.classList.remove('on'); await sleep(8000, t);
+    await sleep(350, t); img('rp'); cur.classList.remove('on'); await sleep(6000, t);
   }
   async function loop(){ var t = ++tok; try { while (true){ await act1(t); await act2(t); } } catch(e){} }
   function stop(){ tok++; }
