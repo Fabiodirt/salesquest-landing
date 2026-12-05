@@ -778,6 +778,7 @@
     .dm-pub{ margin-left:auto; }
     .dm-caption{ grid-template-columns: repeat(2, 1fr); }
     .dm-cursor{ display:none; }
+    #dPub{ zoom:.8; }
   }
   @media (prefers-reduced-motion: reduce){
     .dm-cursor{ display:none; }
@@ -1126,7 +1127,7 @@
   function sleep(ms, t){ return new Promise(function(res, rej){ setTimeout(function(){ t === tok ? res() : rej('stop'); }, ms * SPEED); }); }
   function setStep(n){ for (var i=0;i<steps.length;i++) steps[i].classList.toggle('on', +steps[i].getAttribute('data-step') === n); }
   function img(which){ iHome.classList.toggle('on', which==='home'); iCoach.classList.toggle('on', which==='coach'); iRp.classList.toggle('on', which==='rp'); dp.classList.toggle('rp-on', which==='rp'); }
-  function fit(){ var m = window.innerWidth<=860; W = m ? 600 : 700; HV = m ? 840 : 720; k = view.clientWidth / W; sc.style.width = W+'px'; sc.style.height = HV+'px'; sc.style.transform = 'scale('+k+')'; view.style.height = (HV*k)+'px'; }
+  function fit(){ var m = window.innerWidth<=860; W = m ? 500 : 700; HV = m ? 800 : 720; k = view.clientWidth / W; sc.style.width = W+'px'; sc.style.height = HV+'px'; sc.style.transform = 'scale('+k+')'; view.style.height = (HV*k)+'px'; }
   function moveTo(target, fx, fy){
     var s = stage.getBoundingClientRect(), r = target.getBoundingClientRect();
     cur.classList.add('on');
