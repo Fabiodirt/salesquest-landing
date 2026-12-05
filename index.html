@@ -712,7 +712,7 @@
   @keyframes dmClick{ 50%{ scale: .82; } }
   /* phone : vraies captures de l'app + panneaux de reponse reconstitues */
   .dp-wrap{ display:flex; justify-content:center; }
-  .dp{ position:relative; width:272px; aspect-ratio: 824 / 1784; filter: drop-shadow(0 30px 40px rgba(0,38,58,.28)); }
+  .dp{ position:relative; width:272px; aspect-ratio: 672 / 1445; filter: drop-shadow(0 30px 40px rgba(0,38,58,.28)); }
   .dp > img{ position:absolute; inset:0; width:100%; height:100%; opacity:0; transition: opacity .45s; }
   .dp > img.on{ opacity:1; }
   .dp-mask{ position:absolute; background:#F4F6F8; opacity:1; transition: opacity .5s; left:5%; right:4.5%; top:63%; height:11.2%; }
@@ -728,11 +728,13 @@
   .dp-halo{ position:absolute; border-radius: 22px; border: 2px solid var(--orange); box-shadow: 0 0 0 6px rgba(241,135,0,.2); opacity:0; pointer-events:none; }
   .dp-halo.go{ animation: dmHalo 1.4s ease-out; }
   @keyframes dmHalo{ 0%{ opacity:0; } 20%{ opacity:1; } 100%{ opacity:0; } }
-  #hFlash{ left:5.5%; right:4.5%; top:63.5%; height:6.4%; }
-  #hTile{ left:5.5%; right:51%; top:15.5%; height:21.2%; border-radius:30px; }
-  .dp-qs{ position:absolute; left:2%; right:2%; top:.9%; bottom:2.2%; background:#F4F6F8; border-radius: 26px; overflow:hidden; opacity:0; pointer-events:none; transition: opacity .4s; font-family:'Archivo',sans-serif; color:#003A54; }
+  #hFlash{ left:66.5%; right:10.5%; top:64.2%; height:12%; border-radius:18px; }
+  #hTile{ left:50%; right:21%; top:17.8%; height:15.2%; border-radius:18px; }
+  .dp-mic.mic-ripple{ top:91.3%; width:17.5%; }
+  .dp-qs{ position:absolute; left:3.3%; right:3.3%; top:1.5%; bottom:1.7%; background:#F4F6F8; border-radius: 24px; overflow:hidden; opacity:0; pointer-events:none; transition: opacity .4s; font-family:'Archivo',sans-serif; color:#003A54; }
   .dp-qs.on{ opacity:1; }
-  .qin{ width:412px; height:900px; transform-origin: 0 0; transform: scale(.634); display:flex; flex-direction:column; position:relative; }
+  .dp-qs::after{ content:""; position:absolute; top:7px; left:50%; margin-left:-24px; width:48px; height:14px; border-radius:8px; background:#0b121b; }
+  .qin{ width:412px; height:900px; transform-origin: 0 0; transform: scale(.614); display:flex; flex-direction:column; position:relative; }
   .dp-st{ height:50px; flex:none; display:flex; align-items:flex-end; padding:0 24px 6px; font-size:15px; font-weight:700; }
   .dp-pr{ display:flex; align-items:center; gap:14px; padding:10px 16px 0; }
   .dp-x{ width:44px; height:44px; border-radius:22px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:600; box-shadow:0 6px 16px -10px rgba(0,58,84,.45); flex:none; }
@@ -903,11 +905,10 @@
 
       <div class="dp-wrap" aria-hidden="true">
         <div class="dp" id="dp">
-          <img class="on" id="iHome" src="screenshot-accueil.png" alt="" loading="lazy">
-          <img id="iCoach" src="screenshot-coach.png" alt="" loading="lazy">
-          <img id="iRp" src="screenshot-roleplay.png" alt="" loading="lazy">
-          <div class="dp-mask" id="mFlash"><div class="mf-card"><b>Questions flash</b><span class="mf-ok"><svg width="8" height="7" viewBox="0 0 12 10"><path d="M1.5 5.2L4.6 8.2L10.5 1.8" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="mf-sub">12 min · Prospection</div></div>
-          <div class="dp-mask teal" id="mTile"></div>
+          <img class="on" id="iHome" src="app/accueil.png" alt="" loading="lazy">
+          <img id="iCoach" src="app/coach.png" alt="" loading="lazy">
+          <img id="iRp" src="app/roleplay-seance.png" alt="" loading="lazy">
+          
           <span class="mic-ripple dp-mic" aria-hidden="true"></span>
           <div class="dp-halo" id="hFlash"></div>
           <div class="dp-halo" id="hTile"></div>
@@ -1105,7 +1106,7 @@
   var F = null;  /* ecrans reels du dashboard : demo-fragments.json, charge a l'approche de la section */
   var $ = function(id){ return document.getElementById(id); };
   var view=$('dmView'), sc=$('dmSc'), scroll=$('dmScroll'), mod=$('dmMod'), cur=$('dmCursor'),
-      iHome=$('iHome'), iCoach=$('iCoach'), iRp=$('iRp'), mFlash=$('mFlash'), mTile=$('mTile'), hFlash=$('hFlash'), hTile=$('hTile'),
+      iHome=$('iHome'), iCoach=$('iCoach'), iRp=$('iRp'), hFlash=$('hFlash'), hTile=$('hTile'),
       qs=$('dpQ'), bar=$('dpBar'), nEl=$('dpN'), qt=$('dpQt'), opts=$('dpOpts'), fb=$('dpFb'), ft=$('dpFt'), fp=$('dpFp'), fw=$('dpFw'),
       steps=document.querySelectorAll('#dmCaption .dm-step'), hint=$('dpHint'), dp=$('dp');
   var HV = 720, W = 700, k = 1;
@@ -1123,7 +1124,7 @@
 
   function sleep(ms, t){ return new Promise(function(res, rej){ setTimeout(function(){ t === tok ? res() : rej('stop'); }, ms); }); }
   function setStep(n){ for (var i=0;i<steps.length;i++) steps[i].classList.toggle('on', +steps[i].getAttribute('data-step') === n); }
-  function img(which){ iHome.classList.toggle('on', which==='home'); iCoach.classList.toggle('on', which==='coach'); iRp.classList.toggle('on', which==='rp'); dp.classList.toggle('rp-on', which==='rp'); mFlash.classList.toggle('hide', which!=='home'); mTile.classList.toggle('hide', which!=='coach'); }
+  function img(which){ iHome.classList.toggle('on', which==='home'); iCoach.classList.toggle('on', which==='coach'); iRp.classList.toggle('on', which==='rp'); dp.classList.toggle('rp-on', which==='rp'); }
   function fit(){ var m = window.innerWidth<=860; W = m ? 600 : 700; HV = m ? 840 : 720; k = view.clientWidth / W; sc.style.width = W+'px'; sc.style.height = HV+'px'; sc.style.transform = 'scale('+k+')'; view.style.height = (HV*k)+'px'; }
   function moveTo(target, fx, fy){
     var s = stage.getBoundingClientRect(), r = target.getBoundingClientRect();
@@ -1209,11 +1210,11 @@
   var OLD = "Proposer une remise de 10 %", NEW = "Proposer une remise de 5 %";
   function staticState(){
     resetDash(true); QCM[0].a[0] = OLD; el.title.value = TITLE; dropFile(); showQueue('qcm'); setMeta(230, 3);
-    img('home'); mFlash.classList.add('hide'); setStep(4); scrollTo(topOf($('dQ')) - 10);
+    img('home'); setStep(4); scrollTo(topOf($('dQ')) - 10);
   }
 
   async function act1(t){
-    resetDash(true); setStep(1); cur.classList.remove('on'); img('home'); mFlash.classList.remove('off'); qs.classList.remove('on'); fb.classList.remove('on');
+    resetDash(true); setStep(1); cur.classList.remove('on'); img('home'); qs.classList.remove('on'); fb.classList.remove('on');
     QCM[0].a[0] = OLD; setMeta(230, 0);
     await sleep(1600, t);
     scrollTo(topOf($('dGen')) - 14); await sleep(1400, t);
@@ -1248,7 +1249,7 @@
     el.row.style.transition = 'background-color .6s'; el.row.style.backgroundColor = 'rgba(85,187,171,.22)'; await sleep(2300, t);
     el.row.style.backgroundColor = 'transparent'; await sleep(500, t);
     setStep(4);
-    mFlash.classList.add('off'); await sleep(500, t); halo(hFlash); await sleep(1100, t);
+    await sleep(500, t); halo(hFlash); await sleep(1100, t);
     moveTo(hFlash, .5, .5); await sleep(1000, t); click();
     await sleep(350, t); qs.classList.add('on'); showQuestion(0, 0);
     await answer(0, 0, t);
@@ -1256,7 +1257,7 @@
     qs.classList.remove('on'); fb.classList.remove('on'); cur.classList.remove('on'); await sleep(900, t);
   }
   async function act2(t){
-    resetDash(false); setMeta(233, 0); setStep(1); cur.classList.remove('on'); img('coach'); mFlash.classList.add('off');
+    resetDash(false); setMeta(233, 0); setStep(1); cur.classList.remove('on'); img('coach');
     await sleep(1100, t); scrollTo(topOf($('dGen')) - 14); await sleep(1300, t);
     moveTo(el.drop, .5, .5); await sleep(1000, t); click(); dropFile(); await sleep(900, t);
     moveTo(el.pRp, .5, .5); await sleep(1000, t); click(el.pRp); pickRoleplays(); await sleep(800, t);
@@ -1269,9 +1270,9 @@
     setStep(3); var pubBtn = demo($('dQ'), 'tout-publier'); moveTo(pubBtn, .5, .5); await sleep(1100, t); click(pubBtn);
     await sleep(350, t); emptyQueue(); setMeta(236, 0); await sleep(1200, t);
     setStep(4); cur.classList.remove('on');
-    mTile.classList.add('off'); await sleep(500, t); halo(hTile); await sleep(1100, t);
+    await sleep(500, t); halo(hTile); await sleep(1100, t);
     moveTo(hTile, .5, .5); await sleep(1000, t); click();
-    await sleep(350, t); img('rp'); cur.classList.remove('on'); mTile.classList.add('off'); await sleep(8000, t);
+    await sleep(350, t); img('rp'); cur.classList.remove('on'); await sleep(8000, t);
   }
   async function loop(){ var t = ++tok; try { while (true){ await act1(t); await act2(t); } } catch(e){} }
   function stop(){ tok++; }
