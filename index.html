@@ -615,8 +615,8 @@
   .whofor-head h2{ font-size: clamp(1.8rem, 2.8vw, 2.3rem); color: var(--navy); margin-top:12px; }
   .whofor-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; max-width:1020px; margin:0 auto; }
   .who{ background: var(--bg-soft); border:1px solid var(--line); border-radius:20px; padding:28px 26px; border-top:4px solid var(--orange); }
-  .who:nth-child(2){ border-top-color: var(--turquoise, #55bbab); }
-  .who:nth-child(3){ border-top-color: var(--navy); }
+  .who:nth-child(3n+2){ border-top-color: var(--turquoise, #55bbab); }
+  .who:nth-child(3n){ border-top-color: var(--navy); }
   .who small{ font-size:.72rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#7C909A; }
   .who h3{ font-size:1.2rem; color: var(--navy); margin:8px 0 12px; line-height:1.25; }
   .who ul{ list-style:none; padding:0; margin:0; display:grid; gap:10px; }
