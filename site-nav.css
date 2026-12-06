@@ -37,3 +37,18 @@
 .nav.sq-nav .logo span{ color:var(--orange); }
 .nav.sq-nav .back{ margin-left:auto; }
 @media (max-width: 640px){ .nav.sq-nav .wrap{ padding:0 20px; } .nav.sq-nav .logo{ font-size:20px; } .nav.sq-nav .logo img{ height:32px; margin-right:8px; } }
+
+/* Pied de page commun : liens légaux discrets */
+footer.sq-footer{ text-align:left; padding:32px 0 22px; font-size:.88rem; }
+footer.sq-footer .wrap{ display:block; }
+footer.sq-footer a{ color:#8FA6B0; text-decoration:none; }
+footer.sq-footer a:hover{ color:#fff; }
+.sq-foot-top{ display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; justify-content:space-between; }
+.sq-foot-logo{ font-weight:900; font-size:1.05rem; letter-spacing:-.01em; color:#fff !important; }
+.sq-foot-logo span{ color:var(--orange,#F18700); }
+.sq-foot-links{ display:flex; flex-wrap:wrap; gap:8px 22px; }
+.sq-foot-legal{ display:flex; flex-wrap:wrap; gap:8px 24px; align-items:center; justify-content:space-between; margin-top:22px; padding-top:16px; border-top:1px solid rgba(255,255,255,.08); font-size:.78rem; color:#6F8794; }
+.sq-foot-legal nav{ display:flex; flex-wrap:wrap; gap:6px 18px; }
+.sq-foot-legal a{ color:#6F8794 !important; }
+.sq-foot-legal a:hover{ color:#C7D8DF !important; }
+@media (max-width:640px){ .sq-foot-legal{ flex-direction:column; align-items:flex-start; } }
