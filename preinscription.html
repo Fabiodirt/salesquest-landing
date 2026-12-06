@@ -4,8 +4,8 @@
 <link rel="canonical" href="https://salesquest.fr/preinscription.html">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pré-inscription - SalesQuest</title>
-<meta name="description" content="Soyez prévenu dès l'ouverture des essais SalesQuest : 14 jours, accès complet, sans carte bancaire.">
+<title>Démarrer l'essai gratuit - SalesQuest</title>
+<meta name="description" content="Les essais SalesQuest sont ouverts : 14 jours, accès complet, sans carte bancaire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -83,48 +83,18 @@
       <a href="conformite.html">Conformité</a>
       <a href="faq.html">FAQ</a>
     </nav>
-    <a class="nav-cta" href="preinscription.html">Être prévenu</a>
+    <a class="nav-cta" href="https://app.salesquest.fr/">Essai gratuit</a>
     <button class="sq-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sqTabs">&#9776;</button>
   </div>
 </header>
 <main>
   <div class="wrap">
-    <h1>Les essais ouvrent bientôt</h1>
-    <p style="margin-top:14px;">SalesQuest est déjà sur l'App Store et Google Play. L'ouverture des essais pour les équipes commerciales approche : 14 jours, accès complet, sans carte bancaire. Laissez votre e-mail, nous vous prévenons dès l'ouverture.</p>
-    <form class="card" id="f" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="a8694df1-71de-4861-8932-dba5d863c9f5">
-      <input type="hidden" name="subject" value="Pré-inscription SalesQuest">
-      <input type="hidden" name="from_name" value="Site salesquest.fr">
-      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
-      <label for="email">E-mail professionnel</label>
-      <input type="email" id="email" name="email" required autocomplete="email" placeholder="prenom.nom@entreprise.fr">
-      <label for="societe">Entreprise (facultatif)</label>
-      <input type="text" id="societe" name="societe" autocomplete="organization">
-      <div class="consent">
-        <input type="checkbox" id="ok" name="consentement" value="oui" required>
-        <label for="ok" style="margin:0;font-weight:400;">J'accepte que SalesQuest utilise mon e-mail pour me prévenir de l'ouverture des essais. Aucune autre utilisation, suppression sur simple demande à contact@salesquest.fr. <a href="privacy.html">Politique de confidentialité</a></label>
-      </div>
-      <button class="btn" type="submit" id="b">Me prévenir de l'ouverture</button>
-      <div id="msg" role="status"></div>
-    </form>
+    <h1>Les essais sont ouverts</h1>
+    <p style="margin-top:14px;">14 jours d'essai, accès complet, sans carte bancaire. Créez le compte de votre entreprise sur l'espace manager (onglet « Inscription »), importez vos documents, puis invitez votre équipe : elle s'entraîne sur l'application mobile.</p>
+    <p style="margin-top:22px;"><a class="btn" style="display:block;text-align:center;text-decoration:none;" href="https://app.salesquest.fr/">Démarrer l'essai gratuit</a></p>
   </div>
 </main>
 <footer><div class="wrap"><a href="mailto:contact@salesquest.fr" style="color:#8FA6B0;">contact@salesquest.fr</a></div></footer>
-<script>
-document.getElementById('f').addEventListener('submit',function(e){
-  e.preventDefault();
-  var f=this,b=document.getElementById('b'),m=document.getElementById('msg');
-  b.disabled=true;m.className='';m.textContent='';
-  fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
-   .then(function(r){return r.json();})
-   .then(function(j){
-     if(j.success){m.className='ok';m.textContent='Merci, c\'est noté. Nous vous écrivons à l\'ouverture.';f.reset();}
-     else throw new Error();
-   })
-   .catch(function(){m.className='ko';m.textContent='Échec de l\'envoi. Écrivez-nous à contact@salesquest.fr.';})
-   .finally(function(){b.disabled=false;});
-});
-</script>
 <script src="site-nav.js?v=2" defer></script>
 </body>
 </html>
