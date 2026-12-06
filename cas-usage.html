@@ -89,6 +89,8 @@
   .row.rev{ grid-template-columns:.9fr 1.1fr; }
   .cgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
   .ccard{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:26px; display:flex; flex-direction:column; border-top:4px solid var(--orange); transition:transform .15s, box-shadow .15s; }
+  .ccard:nth-child(3n+2){ border-top-color:var(--turquoise,#55bbab); }
+  .ccard:nth-child(3n){ border-top-color:var(--navy); }
   .ccard:hover{ transform:translateY(-3px); box-shadow:0 14px 30px rgba(0,38,58,.12); }
   .ccard small{ font-size:.72rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#7C909A; }
   .ccard h3{ font-size:1.2rem; color:var(--navy); margin:8px 0 10px; line-height:1.25; }
