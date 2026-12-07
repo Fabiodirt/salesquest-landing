@@ -171,6 +171,30 @@
     .plan.popular{ transform: none; }
     .nav-links a.back{ display:none; }
   }
+
+  /* ---------- Comparatif + FAQ ---------- */
+  .compare{ padding: 72px 0 24px; }
+  .compare .wrap{ max-width: 900px; }
+  .compare h2, .pfaq h2{ font-size: clamp(1.6rem, 2.6vw, 2rem); color: var(--navy); margin-bottom: 28px; text-align: center; }
+  .cmp{ width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .cmp th, .cmp td{ padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.97rem; }
+  .cmp thead th{ background: var(--bg-soft); color: var(--navy); font-weight: 800; }
+  .cmp th:not(:first-child), .cmp td:not(:first-child){ text-align: center; width: 140px; }
+  .cmp tbody th{ font-weight: 600; color: var(--text); }
+  .cmp tr.grp th{ background: var(--bg-soft); color: var(--text-soft); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 800; padding: 10px 18px; }
+  .cmp tbody tr:last-child th, .cmp tbody tr:last-child td{ border-bottom: 0; }
+  .cmp .y{ color: var(--orange); font-weight: 800; }
+  .cmp .n{ color: #B5C2C8; }
+  @media (max-width:640px){ .cmp th, .cmp td{ padding: 12px 10px; font-size: 0.9rem; } .cmp th:not(:first-child), .cmp td:not(:first-child){ width: 80px; } }
+  .pfaq{ padding: 56px 0 80px; }
+  .pfaq .wrap{ max-width: 760px; }
+  .faq-item{ background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; margin-bottom: 14px; }
+  .faq-item summary{ font-weight: 700; color: var(--navy); font-size: 1.08rem; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+  .faq-item summary::-webkit-details-marker{ display: none; }
+  .faq-item summary::after{ content: "+"; font-size: 1.4rem; color: var(--orange); font-weight: 400; margin-left: 16px; flex: none; transition: transform 0.2s ease; }
+  .faq-item[open] summary::after{ transform: rotate(45deg); }
+  .faq-item p{ margin-top: 14px; font-size: 1rem; color: var(--text-soft); line-height: 1.6; }
+  .faq-item p a{ color: var(--orange); text-decoration: underline; }
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "38daef0cb43b4c9bb6628ada4a8409b8"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="favicon.png?v=5"><link rel="shortcut icon" href="favicon.ico?v=3">
@@ -259,6 +283,37 @@
 
     </div>
     <p class="trial-note">Tous les paliers incluent 14 jours d'essai avec accès complet, sans carte bancaire. Une fois inscrit, vous invitez vos commerciaux depuis le dashboard manager - ils reçoivent un email pour installer l'application mobile (Google Play ou App Store) avec un code d'accès.</p>
+  </div>
+</section>
+
+<section class="compare">
+  <div class="wrap">
+    <h2>Comparer Essentiel et Expert</h2>
+    <table class="cmp">
+      <thead><tr><th scope="col">Inclus</th><th scope="col">Essentiel</th><th scope="col">Expert</th></tr></thead>
+      <tbody>
+<tr class="grp"><th colspan="3">Pour vos commerciaux</th></tr>
+<tr><th scope="row">Application mobile : entraînement, Coach IA, suivi de progression</th><td><span class="y">&#10003;</span></td><td><span class="y">&#10003;</span></td></tr>
+<tr><th scope="row">Toutes les méthodes reconnues intégrées (SPIN, Challenger, MEDDIC...)</th><td><span class="y">&#10003;</span></td><td><span class="y">&#10003;</span></td></tr>
+<tr class="grp"><th colspan="3">Pour le manager</th></tr>
+<tr><th scope="row">Tableau de bord : suivi de l'équipe et de sa progression</th><td><span class="y">&#10003;</span></td><td><span class="y">&#10003;</span></td></tr>
+<tr><th scope="row">Vos documents transformés en QCM et roleplays par l'IA, validés par vous (Bibliothèque)</th><td><span class="n">&mdash;</span></td><td><span class="y">&#10003;</span></td></tr>
+<tr class="grp"><th colspan="3">Connecteurs</th></tr>
+<tr><th scope="row">Agenda Outlook ou Google : préparation des rendez-vous</th><td><span class="n">&mdash;</span></td><td><span class="y">&#10003;</span></td></tr>
+<tr><th scope="row">HubSpot : résultats de vente en lecture seule</th><td><span class="n">&mdash;</span></td><td><span class="y">&#10003;</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="pfaq">
+  <div class="wrap">
+    <h2>Questions sur les tarifs</h2>
+    <details class="faq-item"><summary>Comment se passe l'essai de 14 jours ?</summary><p>Accès complet aux deux paliers (Essentiel et Expert), sans carte bancaire. Le choix du palier ne se fait qu'à la fin, au moment de payer.</p></details>
+    <details class="faq-item"><summary>Combien de commerciaux puis-je inviter ?</summary><p>Jusqu'à 5 commerciaux pendant l'essai. Avec l'abonnement, vous choisissez le nombre de places dont votre équipe a besoin. Pour une équipe de grande taille, contactez-nous : c'est l'offre Entreprise.</p></details>
+    <details class="faq-item"><summary>Que se passe-t-il à la fin de l'essai si je ne paie pas ?</summary><p>L'accès est suspendu et aucun prélèvement n'a lieu : on ne vous demande jamais de carte pendant l'essai, et rien n'est débité sans votre action explicite. Vous reprenez simplement en activant l'abonnement.</p></details>
+    <details class="faq-item"><summary>Que signifient « 2 mois offerts » ?</summary><p>En paiement annuel, vous payez 10 mois au lieu de 12 : 190 € par commercial et par an pour Essentiel, 350 € pour Expert.</p></details>
+    <details class="faq-item"><summary>Y a-t-il un engagement ?</summary><p>Non, l'abonnement est mensuel ou annuel sans engagement de durée au-delà de la période choisie. Vous résiliez à tout moment ; la résiliation prend effet à la fin de la période en cours.</p></details>
+    <details class="faq-item"><summary>Puis-je me faire rembourser ?</summary><p>Oui, une fois par entreprise : le premier paiement d'un abonnement est remboursé intégralement sur demande écrite à contact@salesquest.fr, dans les 7 jours suivant ce paiement. Les paiements suivants ne sont pas remboursables. Détails dans nos <a href="cgv.html">CGV</a>.</p></details>
   </div>
 </section>
 
