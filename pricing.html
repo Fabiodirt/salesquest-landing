@@ -113,7 +113,7 @@
   }
   .plan h2{ font-size: 1.3rem; color: var(--navy); }
   .plan-price{ margin-top: 18px; display:flex; align-items:baseline; gap:6px; }
-  .amount.tick{ animation: amountIn .25s ease-out; }
+  @media (prefers-reduced-motion: no-preference){ .amount.tick{ animation: amountIn .25s ease-out; } }
   @keyframes amountIn{ from{ opacity:0; transform:translateY(4px); } }
   .plan-price .amount{ font-size: 2.4rem; font-weight: 900; color: var(--navy); }
   .plan-price .period{ font-size: 0.95rem; color: var(--text-soft); }
