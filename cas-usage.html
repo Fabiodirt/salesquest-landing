@@ -88,15 +88,13 @@
   @media (max-width:860px){ .steps,.minis,.fgrid{ grid-template-columns:1fr; } }
   .row.rev{ grid-template-columns:.9fr 1.1fr; }
   .cgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
-  .ccard{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:26px; display:flex; flex-direction:column; border-top:4px solid var(--orange); transition:transform .15s, box-shadow .15s; }
-  .ccard:nth-child(3n+2){ border-top-color:var(--turquoise,#55bbab); }
-  .ccard:nth-child(3n){ border-top-color:var(--navy); }
+  .ccard{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:26px; display:flex; flex-direction:column; transition:transform .15s, box-shadow .15s; }
   .ccard:hover{ transform:translateY(-3px); box-shadow:0 14px 30px rgba(0,38,58,.12); }
   .ccard small{ font-size:.72rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#4E6672; }
   .ccard h3{ font-size:1.2rem; color:var(--navy); margin:8px 0 10px; line-height:1.25; }
   .ccard p{ color:var(--text-soft); font-size:.97rem; }
   .ccase{ display:grid; gap:22px; max-width:820px; }
-  .ccase div{ border-left:4px solid var(--orange); padding-left:20px; }
+  .ccase div{ background:rgba(241,135,0,0.08); border-radius:12px; padding:16px 20px; }
   .ccase dt{ font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-soft); }
   .ccase dd{ margin-top:4px; font-size:1.05rem; }
   .uses{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
