@@ -7,7 +7,7 @@
 .sq-tabs a[aria-current="page"]{ color:#fff; border-bottom-color:var(--orange); border-radius:6px 6px 0 0; }
 .sq-nav .nav-cta{ flex:0 0 auto; white-space:nowrap; }
 .sq-nav a{ text-decoration:none; }
-.sq-nav .nav-cta{ background:#F18700; color:#003A54; font-weight:700; font-size:16.6px; padding:10px 22px; border-radius:6px; box-shadow: 0 4px 14px rgba(0,38,58,0.18); transition:all .2s ease; }
+.sq-nav .nav-cta{ background:#F18700; color:#003A54; font-weight:700; font-size:16.6px; padding:10px 22px; border-radius:6px; box-shadow: 0 4px 14px rgba(0,38,58,0.18); transition-property:background-color,color,transform,box-shadow; transition-duration:.2s; transition-timing-function:ease-out; }
 .sq-nav .nav-cta:hover{ background:#FFA630; transform:translateY(-1px); }
 .nav.sq-nav{ position:sticky; top:0; z-index:100; border-bottom:1px solid rgba(255,255,255,.08); }
 .sq-burger{ display:none; background:transparent; border:1px solid rgba(255,255,255,.25); color:#fff; font-size:1.2rem; line-height:1; width:44px; height:44px; border-radius:8px; cursor:pointer; }
@@ -15,20 +15,20 @@
   .sq-nav .wrap{ gap:12px; }
   .sq-nav .nav-cta{ margin-left:auto; padding:10px 14px; font-size:.85rem; }
   .sq-burger{ display:inline-flex; align-items:center; justify-content:center; }
-  .sq-tabs{ display:none; position:absolute; left:0; right:0; top:100%; margin:0; padding:10px 20px 16px; flex-direction:column; align-items:stretch; background:var(--navy); border-bottom:1px solid rgba(255,255,255,.12); }
-  .sq-tabs.open{ display:flex; }
+  .sq-tabs{ display:flex; visibility:hidden; opacity:0; transform:translateY(-6px); pointer-events:none; transition:opacity .2s ease-out, transform .2s ease-out, visibility 0s linear .2s; position:absolute; left:0; right:0; top:100%; margin:0; padding:10px 20px 16px; flex-direction:column; align-items:stretch; background:var(--navy); border-bottom:1px solid rgba(255,255,255,.12); }
+  .sq-tabs.open{ visibility:visible; opacity:1; transform:none; pointer-events:auto; transition-delay:0s; }
   .sq-tabs a{ padding:14px 12px; font-size:17.5px; border-bottom:1px solid rgba(255,255,255,.08); border-radius:0; }
   .sq-tabs a[aria-current="page"]{ border-bottom-color:var(--orange); }
 }
 /* dropdown */
 .sq-dd{ position:relative; }
 .sq-dd-toggle .chev{ font-size:.75em; margin-left:2px; opacity:.8; }
-.sq-dd-menu{ display:none; position:absolute; top:100%; left:0; min-width:260px; padding:8px; background:var(--navy); border:1px solid rgba(255,255,255,.14); border-radius:10px; box-shadow:0 16px 36px rgba(0,26,40,.35); z-index:120; }
-.sq-dd:hover .sq-dd-menu, .sq-dd:focus-within .sq-dd-menu{ display:block; }
+.sq-dd-menu{ display:block; visibility:hidden; opacity:0; transform:translateY(-4px); pointer-events:none; transition:opacity .15s ease-out, transform .15s ease-out, visibility 0s linear .15s; position:absolute; top:100%; left:0; min-width:260px; padding:8px; background:var(--navy); border:1px solid rgba(255,255,255,.14); border-radius:10px; box-shadow:0 16px 36px rgba(0,26,40,.35); z-index:120; }
+.sq-dd:hover .sq-dd-menu, .sq-dd:focus-within .sq-dd-menu{ visibility:visible; opacity:1; transform:none; pointer-events:auto; transition-delay:0s; }
 .sq-dd-menu a{ display:block; padding:10px 14px; border-radius:6px; border-bottom:0 !important; }
 .sq-dd-menu a[aria-current="page"]{ background:rgba(255,255,255,.1); color:#fff; }
 @media (max-width: 1180px){
-  .sq-dd-menu{ display:block; position:static; min-width:0; padding:0 0 0 14px; background:transparent; border:0; box-shadow:none; }
+  .sq-dd-menu{ display:block; visibility:visible; opacity:1; transform:none; pointer-events:auto; position:static; min-width:0; padding:0 0 0 14px; background:transparent; border:0; box-shadow:none; }
   .sq-dd-menu a{ padding:11px 12px; font-size:.95rem; border-bottom:1px solid rgba(255,255,255,.06) !important; border-radius:0; }
   .sq-dd-toggle .chev{ display:none; }
 }
@@ -73,3 +73,8 @@ footer.sq-footer .sq-foot-links a, footer.sq-footer .sq-foot-legal a{ display:in
 @media (prefers-reduced-motion: reduce){
   *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
+
+/* FAQ : ouverture en douceur (navigateurs récents, sinon ouverture directe) */
+.faq-item{ interpolate-size:allow-keywords; }
+.faq-item::details-content{ block-size:0; overflow:hidden; transition:block-size .25s ease-out, content-visibility .25s allow-discrete; }
+.faq-item[open]::details-content{ block-size:auto; }
