@@ -56,3 +56,7 @@ footer.sq-footer a:hover{ color:#fff; }
 .sq-foot-legal a{ color:#6F8794 !important; }
 .sq-foot-legal a:hover{ color:#C7D8DF !important; }
 @media (max-width:640px){ .sq-foot-legal{ flex-direction:column; align-items:flex-start; } }
+
+/* A4 : anneau de focus clavier (navy sur fond clair, orange sur fond navy) */
+:focus-visible{ outline:3px solid #003A54; outline-offset:3px; }
+.sq-nav :focus-visible, .hero :focus-visible, .stats :focus-visible, .cta-final :focus-visible, footer.sq-footer :focus-visible{ outline-color:#F18700; }
