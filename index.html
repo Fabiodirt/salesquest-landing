@@ -751,6 +751,8 @@
   .dm-step{ border-top: 3px solid var(--line); padding-top: 10px; font-size: .9rem; color: #4E6672; font-weight: 700; transition: all .3s; }
   .dm-step b{ display:block; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; margin-bottom:3px; }
   .dm-step.on{ color: var(--navy); border-color: var(--orange); }
+  .dm-step b .hx{ display:inline-flex; align-items:center; justify-content:center; width:24px; height:28px; margin-right:8px; vertical-align:middle; clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background: rgba(0,58,84,.14); color: var(--navy); font-size:.78rem; font-weight:800; letter-spacing:0; transition: background .3s; }
+  .dm-step.on b .hx{ background: var(--orange); }
   .demo-note{ text-align:center; margin-top: 18px; font-size: .8rem; color: #4E6672; }
   @media (max-width: 860px){
     .demo{ padding: 64px 0; }
@@ -910,10 +912,10 @@
     </div>
 
     <div class="dm-caption" id="dmCaption">
-      <div class="dm-step on" data-step="1"><b>1 · Dépose</b>Le manager ajoute un PDF ou un Word</div>
-      <div class="dm-step" data-step="2"><b>2 · Génère</b>L'IA crée QCM et roleplays</div>
-      <div class="dm-step" data-step="3"><b>3 · Valide</b>Rien n'est publié sans son accord</div>
-      <div class="dm-step" data-step="4"><b>4 · S'entraîne</b>Le commercial les retrouve dans l'app</div>
+      <div class="dm-step on" data-step="1"><b><span class="hx">1</span>Dépose</b>Le manager ajoute un PDF ou un Word</div>
+      <div class="dm-step" data-step="2"><b><span class="hx">2</span>Génère</b>L'IA crée QCM et roleplays</div>
+      <div class="dm-step" data-step="3"><b><span class="hx">3</span>Valide</b>Rien n'est publié sans son accord</div>
+      <div class="dm-step" data-step="4"><b><span class="hx">4</span>S'entraîne</b>Le commercial les retrouve dans l'app</div>
     </div>
     <p class="demo-note">Démonstration animée, avec des données d'exemple.</p>
   </div>
