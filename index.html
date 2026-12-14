@@ -280,20 +280,6 @@
     color: #A9BFC9;
     font-style: italic;
   }
-  .stat-bar{
-    margin-top: 16px;
-    height: 4px;
-    background: rgba(255,255,255,0.12);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-  .stat-bar-fill{
-    height: 100%;
-    width: 0%;
-    background: var(--orange);
-    border-radius: 2px;
-    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-  }
 
   /* ---------- FEATURES / BENTO ---------- */
   .features{
@@ -866,25 +852,21 @@
       <div class="stat">
         <div class="num"><span class="count" data-target="7" data-prefix="+" data-suffix="&nbsp;%">+7&nbsp;%</span></div>
         <p>de croissance annuelle du chiffre d'affaires possible avec un coaching de qualité</p>
-        <div class="stat-bar"><div class="stat-bar-fill" data-fill="7"></div></div>
         <span class="source">Source : The Center for Sales Strategy</span>
       </div>
       <div class="stat">
         <div class="num"><span class="count" data-target="62.3" data-decimals="1" data-suffix="&nbsp;%">62,3&nbsp;%</span></div>
         <p>des commerciaux atteignent leur quota avec un coaching formel, contre 49,9&nbsp;% avec un coaching informel ou absent</p>
-        <div class="stat-bar"><div class="stat-bar-fill" data-fill="62"></div></div>
         <span class="source">Source : CSO Insights, étude Sales Management Optimization, 2014</span>
       </div>
       <div class="stat">
         <div class="num"><span class="count" data-target="56" data-suffix="&nbsp;%">56&nbsp;%</span></div>
         <p>de taux de réussite avec au moins 2&nbsp;heures de coaching par semaine, contre 43&nbsp;% avec 30&nbsp;minutes ou moins</p>
-        <div class="stat-bar"><div class="stat-bar-fill" data-fill="56"></div></div>
         <span class="source">Source : The Center for Sales Strategy</span>
       </div>
       <div class="stat">
         <div class="num"><span class="count" data-target="53" data-suffix="&nbsp;%">53&nbsp;%</span></div>
         <p>des commerciaux disent recevoir du coaching une fois par trimestre ou moins</p>
-        <div class="stat-bar"><div class="stat-bar-fill" data-fill="53"></div></div>
         <span class="source">Source : Salesloft, Sales Skills Gap Survey 2025 (100 répondants)</span>
       </div>
     </div>
@@ -1038,22 +1020,6 @@
     el.textContent = (el.getAttribute('data-prefix') || '') + fmt(0, parseInt(el.getAttribute('data-decimals') || '0', 10)) + (el.getAttribute('data-suffix') || '');
     observer.observe(el);
   });
-
-  // Animate stat bars alongside counters
-  var bars = document.querySelectorAll('.stat-bar-fill');
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    bars.forEach(function(b){ b.style.width = b.getAttribute('data-fill') + '%'; });
-  } else {
-    var barObserver = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting){
-          entry.target.style.width = entry.target.getAttribute('data-fill') + '%';
-          barObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.5 });
-    bars.forEach(function(b){ barObserver.observe(b); });
-  }
 })();
 
 // Bento tiles: fade up once when scrolled into view
