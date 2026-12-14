@@ -60,3 +60,6 @@ footer.sq-footer a:hover{ color:#fff; }
 /* A4 : anneau de focus clavier (navy sur fond clair, orange sur fond navy) */
 :focus-visible{ outline:3px solid #003A54; outline-offset:3px; }
 .sq-nav :focus-visible, .hero :focus-visible, .stats :focus-visible, .cta-final :focus-visible, footer.sq-footer :focus-visible{ outline-color:#F18700; }
+
+/* A5 : cibles tactiles du pied de page (>= 24 px de haut) */
+footer.sq-footer .sq-foot-links a, footer.sq-footer .sq-foot-legal a{ display:inline-block; padding:6px 0; }
