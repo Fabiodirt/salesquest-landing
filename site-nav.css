@@ -66,3 +66,10 @@ footer.sq-footer .sq-foot-links a, footer.sq-footer .sq-foot-legal a{ display:in
 
 /* menu : jamais de retour à la ligne dans une entrée (6 entrées avec Connexion) */
 .sq-tabs a, .sq-dd-toggle{ white-space:nowrap; }
+
+/* retour au toucher et mouvement réduit */
+.nav-cta:active, .btn-primary:active, .btn-secondary:active, .plan-cta:active, .mini-cta:active, .btn:active, button:active, .ccard:active, .fcard:active, .toggle-label:active{ scale:.97; }
+.nav-cta, .btn-primary, .btn-secondary, .plan-cta, .mini-cta, .btn, button, .ccard, .fcard{ transition-property:background-color,color,border-color,transform,box-shadow,scale,opacity; transition-duration:.2s; transition-timing-function:ease-out; }
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
