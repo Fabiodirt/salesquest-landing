@@ -19,6 +19,8 @@
   .sq-tabs.open{ visibility:visible; opacity:1; transform:none; pointer-events:auto; transition-delay:0s; }
   .sq-tabs a{ padding:14px 12px; font-size:17.5px; border-bottom:1px solid rgba(255,255,255,.08); border-radius:0; }
   .sq-tabs a[aria-current="page"]{ border-bottom-color:var(--orange); }
+  /* menu mobile : tient dans l'écran, défile si besoin, sans que la page derrière bouge */
+  .sq-tabs{ max-height:calc(100vh - 80px); max-height:calc(100dvh - 80px); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
 }
 /* dropdown */
 .sq-dd{ position:relative; }
@@ -28,9 +30,10 @@
 .sq-dd-menu a{ display:block; padding:10px 14px; border-radius:6px; border-bottom:0 !important; }
 .sq-dd-menu a[aria-current="page"]{ background:rgba(255,255,255,.1); color:#fff; }
 @media (max-width: 1180px){
-  .sq-dd-menu{ display:block; visibility:visible; opacity:1; transform:none; pointer-events:auto; position:static; min-width:0; padding:0 0 0 14px; background:transparent; border:0; box-shadow:none; }
+  .sq-dd-menu{ display:none; position:static; min-width:0; padding:0 0 0 14px; background:transparent; border:0; box-shadow:none; }
   .sq-dd-menu a{ padding:11px 12px; font-size:.95rem; border-bottom:1px solid rgba(255,255,255,.06) !important; border-radius:0; }
   .sq-dd-toggle .chev{ display:none; }
+  .sq-dd-toggle{ display:block; }
 }
 
 /* Logo et conteneur de l'en-tête : identiques sur toutes les pages */
@@ -78,3 +81,13 @@ footer.sq-footer .sq-foot-links a, footer.sq-footer .sq-foot-legal a{ display:in
 .faq-item{ interpolate-size:allow-keywords; }
 .faq-item::details-content{ block-size:0; overflow:hidden; transition:block-size .25s ease-out, content-visibility .25s allow-discrete; }
 .faq-item[open]::details-content{ block-size:auto; }
+
+/* petits téléphones (320 à 380 px) : logo, bouton et burger tiennent sur une ligne */
+@media (max-width: 380px){
+  .nav.sq-nav .wrap{ padding:0 14px; gap:8px; }
+  .nav.sq-nav .logo{ font-size:17px; }
+  .nav.sq-nav .logo img{ height:28px; margin-right:6px; }
+  .sq-nav .nav-cta{ padding:9px 10px; font-size:.78rem; }
+  .sq-burger{ flex:0 0 40px; width:40px; height:40px; }
+}
+.sq-burger{ flex-shrink:0; }
