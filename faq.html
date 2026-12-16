@@ -76,6 +76,8 @@
     color: var(--navy);
     margin-bottom: 32px;
   }
+  .faq-group + .faq-group{ margin-top:40px; }
+  .faq .faq-group h2{ font-size:1.25rem; margin:0 0 16px; }
   .faq-item{
     background: var(--white);
     border: 1px solid var(--line);
@@ -141,22 +143,23 @@
   <div class="wrap">
     
     <div class="faq-list">
+    <div class="faq-group">
+      <h2>Démarrer</h2>
       <details class="faq-item">
         <summary>Comment mes commerciaux installent-ils l'application ?</summary>
         <p>Une fois votre abonnement démarré, vous invitez vos commerciaux depuis le dashboard manager. Chacun reçoit un email avec les liens de téléchargement (Google Play et App Store) et un code à saisir pour rejoindre votre équipe.</p>
       </details>
       <details class="faq-item">
-        <summary>Mes documents internes sont-ils en sécurité ?</summary>
-        <p>Oui. Vos documents restent liés à votre organisation et ne sont jamais partagés avec d'autres clients. Le détail des sous-traitants et de l'hébergement figure dans notre <a href="privacy.html">politique de confidentialité</a>.</p>
+        <summary>L'application existe-t-elle sur Android et sur iPhone ?</summary>
+        <p>Oui. Vos commerciaux la téléchargent sur Google Play (Android) ou sur l'App Store (iPhone) avec le lien reçu dans leur e-mail d'invitation.</p>
       </details>
       <details class="faq-item">
-        <summary>Quelle est la différence entre Essentiel et Expert ?</summary>
-        <p>Essentiel donne accès à l'application complète et au tableau de bord manager (suivi de l'équipe et de sa progression). Expert ajoute l'import de vos documents pour générer du contenu personnalisé par IA (Bibliothèque) - y compris des roleplays construits sur vos vraies objections terrain, où le commercial doit mettre en avant les atouts de votre entreprise pour atteindre l'objectif fixé - ainsi que les connecteurs CRM et agenda (HubSpot, Outlook, Google Agenda). Détail sur la <a href="pricing.html">page Tarifs</a>.</p>
+        <summary>SalesQuest remplace-t-il notre CRM ?</summary>
+        <p>Non. SalesQuest est un outil d'entraînement et de coaching, pas un CRM - il vient en complément de vos outils existants, pas à leur place.</p>
       </details>
-      <details class="faq-item">
-        <summary>Y a-t-il un engagement ?</summary>
-        <p>Non, l'abonnement est mensuel ou annuel sans engagement de durée au-delà de la période choisie. Vous résiliez à tout moment depuis votre espace client ou par e-mail à contact@salesquest.fr ; la résiliation prend effet à la fin de la période en cours.</p>
-      </details>
+    </div>
+    <div class="faq-group">
+      <h2>Prix et essai</h2>
       <details class="faq-item">
         <summary>Comment se passe l'essai de 14 jours ?</summary>
         <p>Accès complet aux deux paliers (Essentiel et Expert), sans carte bancaire. Le choix du palier ne se fait qu'à la fin, au moment de payer.</p>
@@ -170,8 +173,23 @@
         <p>L'accès est suspendu et aucun prélèvement n'a lieu : on ne vous demande jamais de carte pendant l'essai, et rien n'est débité sans votre action explicite. Vous reprenez simplement en activant l'abonnement.</p>
       </details>
       <details class="faq-item">
-        <summary>L'application existe-t-elle sur Android et sur iPhone ?</summary>
-        <p>Oui. Vos commerciaux la téléchargent sur Google Play (Android) ou sur l'App Store (iPhone) avec le lien reçu dans leur e-mail d'invitation.</p>
+        <summary>Quelle est la différence entre Essentiel et Expert ?</summary>
+        <p>Essentiel donne accès à l'application complète et au tableau de bord manager (suivi de l'équipe et de sa progression). Expert ajoute l'import de vos documents pour générer du contenu personnalisé par IA (Bibliothèque) - y compris des roleplays construits sur vos vraies objections terrain, où le commercial doit mettre en avant les atouts de votre entreprise pour atteindre l'objectif fixé - ainsi que les connecteurs CRM et agenda (HubSpot, Outlook, Google Agenda). Détail sur la <a href="pricing.html">page Tarifs</a>.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Y a-t-il un engagement ?</summary>
+        <p>Non, l'abonnement est mensuel ou annuel sans engagement de durée au-delà de la période choisie. Vous résiliez à tout moment depuis votre espace client ou par e-mail à contact@salesquest.fr ; la résiliation prend effet à la fin de la période en cours.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Puis-je me faire rembourser ?</summary>
+        <p>Oui, une fois par entreprise : le premier paiement d'un abonnement est remboursé intégralement sur demande écrite à contact@salesquest.fr, dans les 7 jours suivant ce paiement. Les paiements suivants ne sont pas remboursables. Détails dans nos <a href="cgv.html">CGV</a>.</p>
+      </details>
+    </div>
+    <div class="faq-group">
+      <h2>Sécurité et IA</h2>
+      <details class="faq-item">
+        <summary>Mes documents internes sont-ils en sécurité ?</summary>
+        <p>Oui. Vos documents restent liés à votre organisation et ne sont jamais partagés avec d'autres clients. Le détail des sous-traitants et de l'hébergement figure dans notre <a href="privacy.html">politique de confidentialité</a>.</p>
       </details>
       <details class="faq-item">
         <summary>Qui valide les contenus générés par l'IA ?</summary>
@@ -181,14 +199,7 @@
         <summary>Mes données servent-elles à entraîner l'IA ?</summary>
         <p>Non. Vos données ne sont ni vendues ni utilisées à des fins publicitaires, ni pour entraîner des modèles d'intelligence artificielle. C'est écrit dans notre <a href="dpa.html">accord de traitement des données</a> et notre <a href="privacy.html">politique de confidentialité</a>.</p>
       </details>
-      <details class="faq-item">
-        <summary>Puis-je me faire rembourser ?</summary>
-        <p>Oui, une fois par entreprise : le premier paiement d'un abonnement est remboursé intégralement sur demande écrite à contact@salesquest.fr, dans les 7 jours suivant ce paiement. Les paiements suivants ne sont pas remboursables. Détails dans nos <a href="cgv.html">CGV</a>.</p>
-      </details>
-      <details class="faq-item">
-        <summary>SalesQuest remplace-t-il notre CRM ?</summary>
-        <p>Non. SalesQuest est un outil d'entraînement et de coaching, pas un CRM - il vient en complément de vos outils existants, pas à leur place.</p>
-      </details>
+    </div>
     </div>
   </div>
 </section>
