@@ -91,3 +91,11 @@ footer.sq-footer .sq-foot-links a, footer.sq-footer .sq-foot-legal a{ display:in
   .sq-burger{ flex:0 0 40px; width:40px; height:40px; }
 }
 .sq-burger{ flex-shrink:0; }
+
+/* logo animé : mêmes tracé, dégradé et bande de lumière que l'écran de lancement de l'application ; un seul passage */
+.nav.sq-nav .logo svg.sq-mark{ height:44px; width:auto; display:block; margin-right:12px; overflow:visible; flex:0 0 auto; }
+.sq-mark .sq-gl{ transform:translateY(520px); animation:sq-g .8s cubic-bezier(.4,0,.2,1) .5s forwards; }
+@keyframes sq-g{ to{ transform:translateY(-260px); } }
+@media (max-width:640px){ .nav.sq-nav .logo svg.sq-mark{ height:32px; margin-right:8px; } }
+@media (max-width:380px){ .nav.sq-nav .logo svg.sq-mark{ height:28px; margin-right:6px; } }
+@media (prefers-reduced-motion:reduce){ .sq-mark .sq-gl{ animation:none; } }
