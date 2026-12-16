@@ -1,12 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://salesquest.fr/</loc></url>
+<url><loc>https://salesquest.fr/cas-usage.html</loc></url>
+<url><loc>https://salesquest.fr/cu-onboarding.html</loc></url>
+<url><loc>https://salesquest.fr/cu-lancement.html</loc></url>
+<url><loc>https://salesquest.fr/cu-evenement.html</loc></url>
+<url><loc>https://salesquest.fr/cu-objections.html</loc></url>
+<url><loc>https://salesquest.fr/cu-rdv.html</loc></url>
+<url><loc>https://salesquest.fr/cu-relance.html</loc></url>
+<url><loc>https://salesquest.fr/fonctionnalites.html</loc></url>
+<url><loc>https://salesquest.fr/f-documents.html</loc></url>
+<url><loc>https://salesquest.fr/f-coach.html</loc></url>
+<url><loc>https://salesquest.fr/f-rendez-vous.html</loc></url>
+<url><loc>https://salesquest.fr/f-competences.html</loc></url>
+<url><loc>https://salesquest.fr/f-dashboard.html</loc></url>
 <url><loc>https://salesquest.fr/pricing.html</loc></url>
+<url><loc>https://salesquest.fr/faq.html</loc></url>
 <url><loc>https://salesquest.fr/preinscription.html</loc></url>
+<url><loc>https://salesquest.fr/conformite.html</loc></url>
 <url><loc>https://salesquest.fr/privacy.html</loc></url>
 <url><loc>https://salesquest.fr/cgu.html</loc></url>
 <url><loc>https://salesquest.fr/cgv.html</loc></url>
-<url><loc>https://salesquest.fr/conformite.html</loc></url>
 <url><loc>https://salesquest.fr/mentions-legales.html</loc></url>
 <url><loc>https://salesquest.fr/suppression-compte.html</loc></url>
 </urlset>
