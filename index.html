@@ -800,6 +800,16 @@
   .whofor-grid a.who:hover{ transform:translateY(-3px); box-shadow:0 12px 28px rgba(0,38,58,.12); }
   .who p{ color:var(--text-soft); margin-top:10px; }
   .who-more{ align-self:flex-start; margin-top:auto; padding-top:14px; font-weight:700; color:var(--navy); border-bottom:2px solid var(--orange); }
+  .teaser{ padding:72px 0; background:var(--navy); color:#fff; text-align:center; }
+  .teaser h2{ color:#fff; margin:0 0 10px; }
+  .teaser p{ margin:0 0 28px; opacity:.85; }
+  .teaser video{ display:block; width:100%; height:auto; max-width:960px; margin:0 auto; border-radius:18px; background:#000; }
+  .teaser .teaser-mobile{ display:none; max-width:480px; }
+  @media (max-width:640px){
+    .teaser{ padding:48px 0; }
+    .teaser .teaser-large{ display:none; }
+    .teaser .teaser-mobile{ display:block; }
+  }
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "38daef0cb43b4c9bb6628ada4a8409b8"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="icon" type="image/png" href="favicon.png?v=5"><link rel="shortcut icon" href="favicon.ico?v=3">
@@ -911,6 +921,19 @@
       <li style="--ic:#FF7A59"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg><span>HubSpot</span></li>
     </ul>
     <p class="connect-note">Marques citées à titre d'identification, sans affiliation avec leurs propriétaires.</p>
+  </div>
+</section>
+
+<section class="teaser" id="video">
+  <div class="wrap">
+    <h2>« C'est trop cher. » Que répond votre équipe ?</h2>
+    <p>La réponse en 30 secondes : la méthode, vos contenus, l'entraînement à voix haute.</p>
+    <video class="teaser-large" controls playsinline preload="none" poster="app/video-objections-large.jpg" width="1920" height="1080" aria-label="Vidéo de présentation de SalesQuest : répondre aux objections des clients">
+      <source src="app/video-objections-large.mp4" type="video/mp4">
+    </video>
+    <video class="teaser-mobile" controls playsinline preload="none" poster="app/video-objections-mobile.jpg" width="1080" height="1350" aria-label="Vidéo de présentation de SalesQuest : répondre aux objections des clients">
+      <source src="app/video-objections-mobile.mp4" type="video/mp4">
+    </video>
   </div>
 </section>
 
